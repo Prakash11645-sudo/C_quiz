@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C Programming MCQ Quiz - BCA TU Syllabus</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 1rem; background: #000000; color: #ffffff;}
+  h1 { text-align: center; color: #ffffff; }
+  .question { background: #1a1a1a; margin-bottom: 1rem; padding: 1rem; border-radius: 1rem; box-shadow: 0 2px 4px #333333;}
+  .question h3 { margin: 0 0 10px 0; color: #ffffff; }
+  label { display: block; margin-bottom: 5px; cursor: pointer; padding: 5px; border-radius: 1rem; color: #ffffff; }
+  label.correct { background-color: #2e7d32; color: #ffffff; font-weight: bold; }
+  label.incorrect { background-color: #c62828; color: #ffffff; font-weight: bold; }
+  button { display: block; margin: 1rem auto; padding: 10px 20px; font-size: 1.1rem; cursor: pointer; background: #333333; color: #ffffff; border: none; border-radius: 1rem; }
+  button:hover { background: #444444; }
+  .result { background: #1a1a1a; padding: 1rem; border-radius: 1rem; text-align: center; font-size: 1.2rem; font-weight: bold; color: #ffffff; }
+</style>
+</head>
+<body>
+
+<h1>C Programming MCQ Quiz (BCA TU Syllabus)</h1>
+<form id="quizForm">
+
+<!-- Questions inserted here by JavaScript -->
+
+</form>
+
+<button id="submitBtn" onclick="submitQuiz()">Submit</button>
+<div id="result" class="result"></div>
+
+<script>
+const quizQuestions = [
+  // Set 1
+  {
+    question: "1. Which of the following is NOT a valid variable name in C?",
+    options: ["int_var", "1variable", "_var", "var1"],
+    answer: 1
+  },
+  {
+    question: "2. What does the #include directive do?",
+    options: ["Starts program execution", "Includes a file before compilation", "Declares a variable", "Defines a macro"],
+    answer: 1
+  },
+  {
+    question: "3. What is the output of printf(\"%c\", 'A' + 1);?",
+    options: ["A", "B", "1", "Error"],
+    answer: 1
+  },
+  {
+    question: "4. Which function is used to read a single character from the keyboard?",
+    options: ["scanf()", "getchar()", "gets()", "putchar()"],
+    answer: 1
+  },
+  {
+    question: "5. What does \\n represent in C?",
+    options: ["New variable", "New line", "Null character", "None"],
+    answer: 1
+  },
+  {
+    question: "6. Which of the following is a valid escape sequence?",
+    options: ["\\t", "\\q", "\\x", "\\z"],
+    answer: 0
+  },
+  {
+    question: "7. What will be the output of printf(\"%d\", 10 / 4);?",
+    options: ["2.5", "2", "3", "Error"],
+    answer: 1
+  },
+  {
+    question: "8. Which operator has the highest precedence?",
+    options: ["+", "*", "==", "="],
+    answer: 1
+  },
+  {
+    question: "9. Which of the following is NOT a data type in C?",
+    options: ["int", "float", "string", "char"],
+    answer: 2
+  },
+  {
+    question: "10. What is the size of an int data type (typically)?",
+    options: ["1 byte", "2 bytes", "4 bytes", "8 bytes"],
+    answer: 2
+  },
+
+  // Set 2
+  {
+    question: "11. What will if(0) evaluate to?",
+    options: ["True", "False", "Compile error", "Depends"],
+    answer: 1
+  },
+  {
+    question: "12. Which loop executes at least once regardless of the condition?",
+    options: ["for", "while", "do-while", "none"],
+    answer: 2
+  },
+  {
+    question: "13. What does continue do inside a loop?",
+    options: ["Exits the loop", "Skips current iteration", "Pauses the loop", "Restarts the program"],
+    answer: 1
+  },
+  {
+    question: "14. What is the output of: int a[] = {1, 2, 3}; printf(\"%d\", a[2]);",
+    options: ["1", "2", "3", "Error"],
+    answer: 2
+  },
+  {
+    question: "15. How do you declare a two-dimensional array?",
+    options: ["int arr[5];", "int arr[5][10];", "int arr[][];", "int arr[];"],
+    answer: 1
+  },
+  {
+    question: "16. What does break do in loops?",
+    options: ["Skips current iteration", "Exits loop immediately", "Restarts loop", "None"],
+    answer: 1
+  },
+  {
+    question: "17. Which of the following is NOT a valid control statement?",
+    options: ["switch", "case", "for", "repeat"],
+    answer: 3
+  },
+  {
+    question: "18. Which of the following sorting algorithms is NOT in the syllabus?",
+    options: ["Bubble Sort", "Selection Sort", "Quick Sort", "None of the above"],
+    answer: 2
+  },
+  {
+    question: "19. What is the index of the first element in an array?",
+    options: ["0", "1", "-1", "Depends on compiler"],
+    answer: 0
+  },
+  {
+    question: "20. What keyword is used to jump out of all nested loops immediately?",
+    options: ["break", "goto", "continue", "exit"],
+    answer: 1
+  },
+
+  // Set 3
+  {
+    question: "21. What is recursion?",
+    options: ["Function calling itself", "Function calling another function", "Loop inside function", "None"],
+    answer: 0
+  },
+  {
+    question: "22. How do you pass an array to a function?",
+    options: ["By value", "By pointer", "By reference", "None"],
+    answer: 1
+  },
+  {
+    question: "23. What does the * operator mean with pointers?",
+    options: ["Declaration", "Indirection (dereference)", "Address of", "None"],
+    answer: 1
+  },
+  {
+    question: "24. How do you get the address of a variable?",
+    options: ["*var", "&var", "var", "None"],
+    answer: 1
+  },
+  {
+    question: "25. What is a null pointer?",
+    options: ["Pointer initialized to zero", "Pointer pointing to some variable", "Pointer without type", "None"],
+    answer: 0
+  },
+  {
+    question: "26. What’s the difference between malloc() and calloc()?",
+    options: ["malloc initializes to zero, calloc does not", "calloc initializes to zero, malloc does not", "Both same", "None"],
+    answer: 1
+  },
+  {
+    question: "27. How many bytes does sizeof(int*) typically return?",
+    options: ["2", "4 or 8 (depending on system)", "Size of int variable", "None"],
+    answer: 1
+  },
+  {
+    question: "28. Which keyword is used to return a value from function?",
+    options: ["return", "break", "exit", "continue"],
+    answer: 0
+  },
+  {
+    question: "29. What will happen if you try to dereference a null pointer?",
+    options: ["Program crashes", "Returns zero", "Returns garbage value", "None"],
+    answer: 0
+  },
+  {
+    question: "30. How do you declare a pointer to a function returning int?",
+    options: ["int *func();", "int (*func)();", "int func*();", "None"],
+    answer: 1
+  },
+
+  // Set 4
+  {
+    question: "31. What is the keyword to declare a structure?",
+    options: ["struct", "class", "union", "record"],
+    answer: 0
+  },
+  {
+    question: "32. Which of the following is TRUE about union?",
+    options: ["Stores multiple values simultaneously", "All members share same memory location", "Cannot have functions inside", "None"],
+    answer: 1
+  },
+  {
+    question: "33. How to access members of a structure variable s?",
+    options: ["s.member", "s->member", "*s.member", "None"],
+    answer: 0
+  },
+  {
+    question: "34. Which function is used to open a file?",
+    options: ["fopen()", "open()", "fileopen()", "fread()"],
+    answer: 0
+  },
+  {
+    question: "35. What mode opens a file for writing (overwriting existing)?",
+    options: ["r", "w", "a", "r+"],
+    answer: 1
+  },
+  {
+    question: "36. Which function is used to close a file?",
+    options: ["fclose()", "close()", "fileclose()", "closefile()"],
+    answer: 0
+  },
+  {
+    question: "37. What is the return type of fopen()?",
+    options: ["FILE *", "int", "void", "char *"],
+    answer: 0
+  },
+  {
+    question: "38. Which of the following is a binary file mode?",
+    options: ["wb", "w", "r", "a"],
+    answer: 0
+  },
+  {
+    question: "39. What does fseek() do?",
+    options: ["Opens file", "Moves file pointer", "Reads file", "Writes file"],
+    answer: 1
+  },
+  {
+    question: "40. What happens if you try to read a file that doesn't exist with mode \"r\"?",
+    options: ["File created", "Returns NULL pointer", "Overwrites existing file", "Program crashes"],
+    answer: 1
+  },
+
+  // Set 5
+  {
+    question: "41. Which header file is used for graphics in C?",
+    options: ["graphics.h", "stdio.h", "conio.h", "math.h"],
+    answer: 0
+  },
+  {
+    question: "42. What function initializes graphics mode?",
+    options: ["initgraph()", "startgraph()", "begingraph()", "graphstart()"],
+    answer: 0
+  },
+  {
+    question: "43. What does cleardevice() do?",
+    options: ["Clears screen", "Clears buffer", "Ends graphics mode", "None"],
+    answer: 0
+  },
+  {
+    question: "44. What does line(x1,y1,x2,y2) do?",
+    options: ["Draws a rectangle", "Draws a circle", "Draws a line from (x1,y1) to (x2,y2)", "Draws a polygon"],
+    answer: 2
+  },
+  {
+    question: "45. What is the typical resolution of graphics mode?",
+    options: ["640x480", "800x600", "1024x768", "Depends on system"],
+    answer: 3
+  },
+  {
+    question: "46. Which function sets the current color?",
+    options: ["setcolor()", "color()", "setpixel()", "drawcolor()"],
+    answer: 0
+  },
+  {
+    question: "47. How do you close graphics mode?",
+    options: ["closegraph()", "endgraph()", "stopgraph()", "exitgraph()"],
+    answer: 0
+  },
+  {
+    question: "48. What will putpixel(x,y,color) do?",
+    options: ["Draw pixel at (x,y) with color", "Clear pixel at (x,y)", "Fill screen with color", "None"],
+    answer: 0
+  },
+  {
+    question: "49. Which function draws a circle?",
+    options: ["circle()", "ellipse()", "arc()", "rectangle()"],
+    answer: 0
+  },
+  {
+    question: "50. What library needs linking to use graphics.h functions?",
+    options: ["-lgraph", "-lm", "-lc", "None"],
+    answer: 0
+  }
+];
+
+// Dynamically create quiz questions in the form
+const quizForm = document.getElementById("quizForm");
+quizQuestions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  let html = `<h3>${q.question}</h3>`;
+  q.options.forEach((opt, idx) => {
+    html += `<label id="q${i}o${idx}"><input type="radio" name="q${i}" value="${idx}" /> ${opt}</label>`;
+  });
+  div.innerHTML = html;
+  quizForm.appendChild(div);
+});
+
+function submitQuiz() {
+  let score = 0;
+  quizQuestions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    for(let idx = 0; idx < q.options.length; idx++){
+      const label = document.getElementById(`q${i}o${idx}`);
+      label.classList.remove("correct", "incorrect");
+      label.querySelector("input").disabled = true;
+    }
+
+    if(selected) {
+      const selectedIdx = parseInt(selected.value);
+      if(selectedIdx === q.answer){
+        score++;
+        document.getElementById(`q${i}o${selectedIdx}`).classList.add("correct");
+      } else {
+        document.getElementById(`q${i}o${selectedIdx}`).classList.add("incorrect");
+        document.getElementById(`q${i}o${q.answer}`).classList.add("correct");
+      }
+    } else {
+      // No answer selected, highlight correct answer
+      document.getElementById(`q${i}o${q.answer}`).classList.add("correct");
+    }
+  });
+
+  const percent = (score / quizQuestions.length) * 100;
+  let resultDiv = document.getElementById("result");
+  resultDiv.innerHTML = `You scored ${score} out of ${quizQuestions.length} (${percent.toFixed(1)}%)`;
+  window.scrollTo(0, 0);
+
+  // Disable submit button after submission
+  document.getElementById("submitBtn").disabled = true;
+}
+</script>
+
+</body>
+</html>
